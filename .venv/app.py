@@ -27,6 +27,55 @@ def sobre():
 def detalhe_desenho(id):
     desenho = Desenho.query.get_or_404(id)
     return render_template("detalhe.html", desenho=desenho)
+
+@app.route("/desenhar")
+def desenhar():
+    return render_template("desenhar.html")
+
+@app.route("/salvar-desenho", methods=["POST"])
+def salvar_desenho():
+
+    titulo = request.form.get("titulo")
+    aluno = request.form.get("aluno")
+    imagem = request.form.get("imagem")
+
+    if not titulo or not aluno or not imagem:
+        flash("Preencha todos os campos.", "danger")
+        return redirect(url_for("desenhar"))
+
+    # Remove a parte inicial do formato Base64
+    imagem = imagem.split(",")[1]
+
+    import base64
+
+    dados_imagem = base64.b64decode(imagem)
+
+    nome_imagem = f"{uuid4().hex}.png"
+
+    caminho = os.path.join(
+        app.config["UPLOAD_FOLDER"],
+        nome_imagem
+    )
+
+    with open(caminho, "wb") as arquivo:
+        arquivo.write(dados_imagem)
+
+    desenho = Desenho(
+        titulo=titulo,
+        aluno=aluno,
+        imagem=nome_imagem
+    )
+
+    db.session.add(desenho)
+    db.session.commit()
+
+    session["cadastrados_na_sessao"] = session.get(
+        "cadastrados_na_sessao", 0
+    ) + 1
+
+    flash("Desenho salvo com sucesso!", "success")
+
+    return redirect(url_for("index"))
  
 @app.route("/novo", methods=["GET", "POST"])
 def novo():

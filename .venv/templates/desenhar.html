@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<div class="container mt-4">
+
+    <h1>🎨 Criar desenho</h1>
+
+    <div class="mb-3">
+        <label for="titulo" class="form-label">Título do desenho</label>
+        <input type="text" id="titulo" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label for="aluno" class="form-label">Nome do aluno</label>
+        <input type="text" id="aluno" class="form-control">
+    </div>
+
+    <canvas id="canvas" width="800" height="500" style="border: 2px solid #000; background-color: white;">
+    </canvas>
+
+    <div class="mt-3">
+
+        <label for="cor">Cor:</label>
+        <input type="color" id="cor" value="#000000">
+
+        <label for="tamanho" class="ms-3">Tamanho:</label>
+        <input type="range" id="tamanho" min="1" max="30" value="5">
+
+        <button type="button" id="limpar" class="btn btn-secondary ms-3">
+            Limpar
+        </button>
+
+    </div>
+
+    <button type="button" id="salvar" class="btn btn-primary mt-3">
+        Salvar desenho
+    </button>
+
+    <form id="formDesenho" method="POST" action="{{ url_for('salvar_desenho') }}">
+        <input type="hidden" name="titulo" id="tituloForm">
+        <input type="hidden" name="aluno" id="alunoForm">
+        <input type="hidden" name="imagem" id="imagemForm">
+    </form>
+
+</div>
+
+<script>
+
+    const canvas = document.getElementById("canvas");
+    const contexto = canvas.getContext("2d");
+
+    let desenhando = false;
+
+    let cor = document.getElementById("cor");
+    let tamanho = document.getElementById("tamanho");
+
+    canvas.addEventListener("mousedown", iniciarDesenho);
+    canvas.addEventListener("mousemove", desenhar);
+    canvas.addEventListener("mouseup", pararDesenho);
+    canvas.addEventListener("mouseout", pararDesenho);
+
+    function iniciarDesenho(event) {
+        desenhando = true;
+
+        contexto.beginPath();
+        contexto.moveTo(
+            event.offsetX,
+            event.offsetY
+        );
+    }
+
+    function desenhar(event) {
+
+        if (!desenhando) {
+            return;
+        }
+
+        contexto.lineWidth = tamanho.value;
+        contexto.lineCap = "round";
+        contexto.strokeStyle = cor.value;
+
+        contexto.lineTo(
+            event.offsetX,
+            event.offsetY
+        );
+
+        contexto.stroke();
+    }
+
+    function pararDesenho() {
+        desenhando = false;
+    }
+
+    document.getElementById("limpar").addEventListener("click", function () {
+
+        contexto.clearRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+    });
+    document.getElementById("salvar").addEventListener("click", function () {
+
+        const titulo = document.getElementById("titulo").value;
+        const aluno = document.getElementById("aluno").value;
+
+        if (!titulo || !aluno) {
+            alert("Preencha o título e o nome do aluno.");
+            return;
+        }
+
+        const imagem = canvas.toDataURL("image/png");
+
+        document.getElementById("tituloForm").value = titulo;
+        document.getElementById("alunoForm").value = aluno;
+        document.getElementById("imagemForm").value = imagem;
+
+        document.getElementById("formDesenho").submit();
+
+    });
+</script>
+
+{% endblock %}

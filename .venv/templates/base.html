@@ -19,6 +19,7 @@
             <a href="{{ url_for('index') }}">Inicio</a>
             <a href="{{ url_for('novo') }}">Cadastrar Desenho</a>
             <a href="{{ url_for('sobre') }}">Sobre</a>
+            <a href="{{ url_for('desenhar') }}">Desenhar</a>
             <a href="{{ url_for('tema') }}">
                 {% if request.cookies.get('tema', 'claro') == 'claro' %}
                 🌙 {% else %} ☀️ {% endif %}
