@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<div class="container mt-4">
+
+    <a href="{{ url_for('index') }}" class="btn btn-secondary mb-3">
+        Voltar para a galeria
+    </a>
+
+    <div class="card">
+
+        {% if desenho.imagem %}
+        <img src="{{ url_for('static', filename='imagens/' + desenho.imagem) }}" class="card-img-top"
+            alt="Desenho de {{ desenho.aluno }}">
+        {% endif %}
+
+        <div class="card-body">
+
+            <h1>{{ desenho.titulo }}</h1>
+
+            <p>
+                <strong>Aluno:</strong> {{ desenho.aluno }}
+            </p>
+
+            <p>
+                <strong>ID:</strong> {{ desenho.id }}
+            </p>
+
+            <a href="{{ url_for('editar', id=desenho.id) }}" class="btn btn-warning">
+                Editar
+            </a>
+
+            <form action="{{ url_for('excluir', id=desenho.id) }}" method="POST" style="display: inline;">
+
+                <button type="submit" class="btn btn-danger"
+                    onclick="return confirm('Tem certeza que deseja excluir este desenho?');">
+                    Excluir
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

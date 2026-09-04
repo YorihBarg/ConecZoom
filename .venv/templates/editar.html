@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<div class="container mt-4">
+
+    <h1>Editar desenho</h1>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label for="titulo" class="form-label">
+                Título do desenho
+            </label>
+
+            <input type="text" class="form-control" id="titulo" name="titulo" value="{{ desenho.titulo }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="aluno" class="form-label">
+                Nome do aluno
+            </label>
+
+            <input type="text" class="form-control" id="aluno" name="aluno" value="{{ desenho.aluno }}" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Salvar alterações
+        </button>
+
+        <a href="{{ url_for('detalhe_desenho', id=desenho.id) }}" class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h1>Perfil</h1>
+
+{% with mensagens = get_flashed_messages() %}
+{% if mensagens %}
+{% for mensagem in mensagens %}
+<p>{{ mensagem }}</p>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+{% if nome_visitante %}
+<p>Nome: {{ nome_visitante }}</p>
+{% endif %}
+
+<p>Desenhos cadastrados nesta sessão: {{ cadastrados }}</p>
+
+{% endblock %}
