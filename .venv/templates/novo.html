@@ -1,47 +1,24 @@
 {% extends "base.html" %}
-
 {% block conteudo %}
-
-<div class="container mt-4">
-
-    <h1>Cadastrar desenho</h1>
-
-    <form method="POST" enctype="multipart/form-data">
-
+<div class="container mt-4" style="max-width: 680px;">
+  <a href="{{ url_for('index') }}" class="btn btn-link px-0">Voltar ao catálogo</a>
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <h1 class="h3 mb-2">Publicar um desenho</h1>
+      <p class="text-muted">O desenho será publicado com o nome da sua conta: <strong>{{ session.get('usuario_nome') }}</strong>.</p>
+      <form method="POST" enctype="multipart/form-data">
         <div class="mb-3">
-            <label for="titulo" class="form-label">
-                Título do desenho
-            </label>
-
-            <input type="text" class="form-control" id="titulo" name="titulo" required>
+          <label for="titulo" class="form-label">Título do desenho</label>
+          <input type="text" class="form-control" id="titulo" name="titulo" maxlength="100" required>
         </div>
-
         <div class="mb-3">
-            <label for="aluno" class="form-label">
-                Nome do aluno
-            </label>
-
-            <input type="text" class="form-control" id="aluno" name="aluno" required>
+          <label for="imagem" class="form-label">Imagem (opcional)</label>
+          <input type="file" class="form-control" id="imagem" name="imagem" accept=".png,.jpg,.jpeg,.gif,.webp,image/png,image/jpeg,image/gif,image/webp">
         </div>
-
-        <div class="mb-3">
-            <label for="imagem" class="form-label">
-                Imagem
-            </label>
-
-            <input type="file" class="form-control" id="imagem" name="imagem" accept="image/*">
-        </div>
-
-        <button type="submit" class="btn btn-primary">
-            Cadastrar desenho
-        </button>
-
-        <a href="{{ url_for('index') }}" class="btn btn-secondary">
-            Cancelar
-        </a>
-
-    </form>
-
+        <button type="submit" class="btn btn-primary">Publicar desenho</button>
+        <a href="{{ url_for('desenhar') }}" class="btn btn-outline-secondary">Criar no quadro de desenho</a>
+      </form>
+    </div>
+  </div>
 </div>
-
 {% endblock %}
